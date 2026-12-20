@@ -7,13 +7,16 @@ Recursive depth first traversal of a binary tree uses program stack or recursive
 **Algorithm**
 
 1. Create a stack.
-2. **PUSH** the root of the tree into the stack.
-3. Set root to it's left child and continue until root is null.
-4. If root is NULL and stack is empty
+2. While root is not NULL:
+
+   - **PUSH** the root into the stack.
+   - Set root to its left child.
+
+3. If root is NULL and stack is empty
 
    - Done
 
-5. Else **POP** a tree node from the top of the stack (let's call it popped_node).
+4. Else **POP** a tree node from the top of the stack (let's call it popped_node).
 
    - Set root = popped_node
    - **Print** the root and set it to its right child.
@@ -27,13 +30,17 @@ Recursive depth first traversal of a binary tree uses program stack or recursive
 **Algorithm**
 
 1. Create a stack.
-2. **PRINT** the root.
-3. **PUSH** the root into the stack.
-4. If root is NULL and stack is empty
+2. While root is not NULL:
+
+   - **PRINT** the root.
+   - **PUSH** the root into the stack.
+   - Set root to its left child.
+
+3. If root is NULL and stack is empty
 
    - Done
 
-5. Else POP a tree node from the top of the stack (let's call it popped_node).
+4. Else POP a tree node from the top of the stack (let's call it popped_node).
 
    - Set root = popped_node
    - Set root to its right child.
@@ -47,8 +54,14 @@ Recursive depth first traversal of a binary tree uses program stack or recursive
 **Approach**
 
    - We have seen how we do inorder and preorder traversals without recursion using Stack, But post order traversal will be different and slightly more complex than other two. Reason is post order is non-tail recursive ( The statements execute after the recursive call).
-   - If you observe here, postorder traversal is just reverse of preorder traversal.
-   - So idea is follow the same technique as preorder traversal and instead of printing it push it to the another Stack so that they will come out in reverse order (LIFO).
+   - If you observe here, postorder traversal (Left-Subtree => Right-Subtree => Root) is the reverse of a modified preorder traversal that visits Root => Right-Subtree => Left-Subtree.
+   - So the idea is to follow the same technique as preorder traversal, but visit the right subtree before the left subtree, and instead of printing each node, push it to another Stack so that the nodes come out in reverse order (LIFO).
    - At the end just pop all the items from the second Stack and print it.
 
 **Try to implement iterative post order traversal yourself!**
+
+### Time and Space Complexity
+
+   - **Time complexity:** O(n) for all three iterative traversals, where n is the number of nodes, because each node is pushed onto and popped from a stack a constant number of times.
+   - **Space complexity:** O(h) for iterative inorder and preorder, where h is the height of the tree, because the stack holds at most the nodes on one path from the root. The two-stack postorder approach needs O(n) space, because the second stack holds all n nodes.
+   - In the worst case (a skewed tree), h = n, so the stack needs O(n) space. For a balanced tree, h = log n.
