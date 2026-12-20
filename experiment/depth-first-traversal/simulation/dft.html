@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>Breadth First Traversals</title>
+<title>Depth First Traversal</title>
 <link rel="stylesheet" type="text/css" href="css/commonstyle.css"/>
 <link rel="stylesheet" type="text/css" href="css/style.css"/>
 <link rel="stylesheet" type="text/css" href="css/hint_box.css"/>
@@ -10,22 +10,26 @@
   <button class="collapsible">Instructions</button>
   <div class="content">
     <ul>
-      <li>Select the appropriate traversal button to
-      visualize it.</li>
-      <li>Click Reset after the selected traversal is
-      complete, before moving on to next traversal.</li>
+      <li>Select a traversal (Inorder, Preorder or
+      Postorder) from the dropdown.</li>
+      <li>Click <b>Start</b> to begin the traversal. Click
+      the same button again to pause or resume it.</li>
+      <li>Use the speed slider to adjust the animation
+      speed.</li>
+      <li>Visited nodes are highlighted, and their order is
+      shown under <b>Node Sequence</b>.</li>
+      <li>Click <b>Reset</b> to stop and clear the traversal.
+      Selecting a different traversal also resets it.</li>
     </ul>
   </div>
 </div>
 
     <div id="button-wrapper" class="buttons">
-        <select id="trav" onchange="change();"   
-        <option value="inorder" selected="selected">Inorder</option>
-        <option value="preorder" selected="selected">Preorder</option>
-            <option value="postorder" selected="selected">Postorder</option>
+        <select id="trav" onchange="change();">
             <option value="inorder" selected="selected">Inorder</option>
-            
-            ></select>
+            <option value="preorder">Preorder</option>
+            <option value="postorder">Postorder</option>
+        </select>
             <button id="reset" type="button" value="Reset" class="green"  onclick="reset()">Reset</button>
             <button id="pause" type="button" value="Pause" class="green"  onclick="pause()">Start</button>
     </div>

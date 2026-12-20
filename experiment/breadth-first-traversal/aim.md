@@ -9,5 +9,5 @@ Welcome to this module on BFT..! Take a look at what you will go through in this
    - What is BFT and when is it used?
    - Practice BFT algorithm
    - Interactive BFT exercise
-   - A quiz to check your understanding of DFS
+   - A quiz to check your understanding of BFT
 

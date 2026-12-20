@@ -21,9 +21,14 @@
   </div>
 </div>
 
-<div id="tree" style="top:85px;"></div>
+<div id="button-wrapper" class="buttons">
+        <button id="reset" value="Reset" type="button" class="green" onclick="reset()">Reset</button>
+        <button id="pause" type="button" value="Pause" class="green"  onclick="pause()">Start</button>
+</div>
 
-<div class="comment-box" id="comment-box-bigger" style="margin:auto;margin-top:26%;height:12vh;">
+<div id="tree"></div>
+
+<div class="comment-box" id="comment-box-bigger" style="margin:auto;margin-top:20%;height:12vh;">
   <b>Observations</b>
   <div id="seq" >
   <div id="sequencelbl"><b>Node Sequence:</b></div>
@@ -41,11 +46,9 @@
   </div>
 </center>
     
-  <div id="button-wrapper" class="buttons" style="top: 4vw !important;">
+  <div class="buttons">
         <button id="bft" value="start next" type ="button" class="green" onclick="startNext()" style="visibility: hidden;">Breadth First</button>
         <button id="startNext" value="start next" type ="button" class="green" onclick="startNext()" style="visibility: hidden;"">Breadth First</button>
-        <button id="reset" value="Reset" type="button" class="green" onclick="reset()">Reset</button>
-        <button id="pause" type="button" value="Pause" class="green"  onclick="pause()">Start</button>
         <button id="bft" value="start next" type ="button" class="green" onclick="startNext()" style="visibility: hidden;">Breadth First</button>
        
     </div>

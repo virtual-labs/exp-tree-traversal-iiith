@@ -20,14 +20,10 @@ import {
 
 let index = 0
 
+// Called when the traversal dropdown changes: stop any running traversal
+// and return to the initial state so that Start runs the new selection.
 function change() {
-  document.getElementById('startNext').innerHTML = 'Next'
-  if (document.getElementById('trav')) {
-    resetTraversal()
-    if (document.getElementById('trav').value == 'inorder') inorder()
-    if (document.getElementById('trav').value == 'preorder') preorder()
-    if (document.getElementById('trav').value == 'postorder') postorder()
-  }
+  reset()
 }
 window.change = change
 
@@ -298,11 +294,27 @@ function demo() {
     .append('text')
     .text(ans[i].name + ' ')
   changei(i + 1)
-  if (i == ans.length) clearInterval(dem)
+  if (i == ans.length) {
+    clearInterval(dem)
+    showCompletion()
+  }
   if (i != ans.length) {
     clearInterval(dem)
     dem = setInterval(demo, 4000 - document.getElementById('speed').value)
   }
+}
+// Shown when the last node has been visited. Returns the button to "Start"
+// so that pressing it runs the selected traversal again from the beginning.
+function showCompletion() {
+  let trav = document.getElementById('trav')
+  let name = trav ? trav.options[trav.selectedIndex].text : 'Breadth First'
+  d3.select('#traversal')
+    .append('p')
+    .append('b')
+    .text(name + ' traversal complete. All ' + ans.length + ' nodes have been visited.')
+  document.getElementById('pause').innerHTML = 'Start'
+  started = 0
+  paused = 1
 }
 function innorder(root) {
   if (root !== undefined) {
