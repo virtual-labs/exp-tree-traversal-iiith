@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>Breadth First Traversals</title>
+<title>Depth First Traversal Practice</title>
 <link rel="stylesheet" type="text/css" href="css/commonstyle.css"/>
 <link rel="stylesheet" type="text/css" href="css/style.css"/>
 <link rel="stylesheet" type="text/css" href="css/hint_box.css"/>
@@ -28,12 +28,11 @@
             </div>
    
      <div id="button-wrapper" class="buttons">
-        <select id="trav" onchange="change();"   
-        <option value="inorder" >-</option>
-        <option value="preorder" selected="selected">Preorder</option>
-            <option value="postorder" selected="selected">Postorder</option>
+        <select id="trav" onchange="change();">
             <option value="inorder" selected="selected">Inorder</option>
-            ></select>
+            <option value="preorder">Preorder</option>
+            <option value="postorder">Postorder</option>
+        </select>
         <button id="generategraph" type="button" value="Generate Graph" class="green"  onclick="generateG()">New Graph</button>
         <button id="reset" type="button" value="Reset" class="green"  onclick="change()">Reset</button>
     </div>
